@@ -27,8 +27,6 @@ export default function TestEvaluation() {
   const [ragSource, setRagSource] = useState<string>("hybrid"); // Can be "bioragent", "hybrid", or local RAG ID
   const [hybridTopK, setHybridTopK] = useState<number>(5);
   const [hybridAlpha, setHybridAlpha] = useState<number>(0.6);
-  // Scored chunks from hybrid RAG pre-fetch (enables NDCG / MRR / Hit Rate / Context Sensitivity)
-  const [chunksWithScores, setChunksWithScores] = useState<any[]>([]);
   
   // Local RAG management state
   const [localRags, setLocalRags] = useState<any[]>([]);
@@ -138,7 +136,6 @@ export default function TestEvaluation() {
     setLogs([]);
     setMetrics(null as any);
     setRetrievedTopK([]);
-    setChunksWithScores([]);
     setGenerationResult(null);
     setGenerationLoading(false);
     setBioragentAnswer("");
@@ -171,7 +168,6 @@ export default function TestEvaluation() {
           const chunkData = await chunkResp.json();
           prefetchedContext = chunkData.context || "";
           prefetchedChunks = chunkData.chunks || [];
-          setChunksWithScores(prefetchedChunks);
         }
       } catch (e) {
         console.warn("Hybrid RAG pre-fetch failed:", e);
@@ -188,7 +184,6 @@ export default function TestEvaluation() {
           const chunkData = await chunkResp.json();
           prefetchedContext = chunkData.context || "";
           prefetchedChunks = chunkData.chunks || [];
-          setChunksWithScores(prefetchedChunks);
         }
       } catch (e) {
         console.warn("Local RAG pre-fetch failed:", e);

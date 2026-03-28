@@ -25,6 +25,37 @@ interface RAGEvaluationResult {
     justification: string;
     supporting_chunk: string;
   }>;
+  secondary_judge?: {
+    judge_name: string;
+    aggregate_metrics: {
+      faithfulness_rate: number;
+      hallucination_rate: number;
+      inferred_rate: number;
+      extrapolated_rate: number;
+      precision: number;
+      recall: number;
+      f1_score: number;
+      total_sentences: number;
+      faithful_count: number;
+      hallucination_count: number;
+      inferred_count: number;
+      extrapolated_count: number;
+    };
+    sentence_evaluations?: Array<{
+      sentence_number: number;
+      sentence_text: string;
+      classification: string;
+      justification: string;
+      supporting_chunk: string;
+    }>;
+  };
+  multi_judge?: {
+    judges_used: string[];
+    agreement_rate: number;
+    consensus_faithfulness_rate: number;
+    consensus_hallucination_rate: number;
+    consensus_f1_score: number;
+  };
   error?: string;
 }
 
